@@ -1,0 +1,53 @@
+# 24-hour implementation plan
+All tasks initially unchecked. Time allocations are proposed, not actual progress. Prioritize mandatory features; stop optional work if behind. Early SMTP probe is infrastructure risk reduction, not a change to the brief's feature priority.
+
+## Phase 0 — Setup (1h)
+- [ ] Inspect environment; scaffold Next.js and Bun/Elysia roots; lock dependencies; ignore secrets; create README and env examples.
+- [ ] Confirm SMTP-capable backend host and app password availability without exposing credentials.
+
+## Phase 1 — Email risk spike (2h)
+- [ ] Implement health and contact API with validation, SMTP, rate limit and CORS; test mocked errors and real local email.
+- [ ] Deploy minimal backend with approval; verify real hosted email. Resolve blocked SMTP before polish.
+
+## Phase 2 — Hero (4h)
+- [ ] Build two procedural towers, landscaping, camera controls, semantic hero/nav/CTA (R1).
+- [ ] Verify orbit on mouse/touch and fallback.
+
+## Phase 3 — Floor and units (3h)
+- [ ] Deterministic inventory, tower/level selection, highlight, route (R2).
+- [ ] Top-down floor map and unit cards, hover/tap/keyboard (R3).
+
+## Phase 4 — Plans (2h)
+- [ ] Labeled detailed SVG plans, facts, booking CTA (R4).
+
+## Phase 5 — Tours (2h)
+- [ ] Two true 360° rooms, tabs, drag, loading/fallback, asset attribution (R5).
+
+## Phase 6 — Contact and polish (3h)
+- [ ] Connect form to Elysia, validate all fields, truthful success/errors (R6).
+- [ ] Responsive layouts, keyboard, reduced motion, loading/performance. Optional lighting/camera transitions only if P0 passes.
+
+## Phase 7 — Deployment and QA (2h)
+- [ ] Deploy frontend and final backend, verify production CORS and real inbox receipt (R7/R8).
+- [ ] Run lint/build/tests; check direct routes, mobile, WebGL failure, invalid IDs, SMTP errors.
+
+## Phase 8 — Handoff (2h)
+- [ ] README setup/env/deployment/assets, public GitHub URL, live URL, secret scan.
+- [ ] Optional 5–10 min walkthrough, redact credentials and personal data.
+
+## Buffer (3h)
+- [ ] Fix mandatory defects first; preserve time for rest and submission.
+
+## Release evidence matrix
+| Requirement | Evidence to record |
+|---|---|
+| R1 | desktop/mobile orbit and navigation test |
+| R2 | tower/level selection matches highlighted mesh |
+| R3 | unit card all fields via hover/tap/keyboard |
+| R4 | plan labels and facts match inventory |
+| R5 | both rooms full yaw and pitch interaction |
+| R6 | live POST success and actual inbox receipt; failure test |
+| R7 | package manifests and Bun runtime logs (redacted) |
+| R8 | public repo, live URL, README and asset manifest |
+
+Record pass/fail, command or manual steps, date and evidence. No fabricated screenshots or test claims. Total budget: 24h.

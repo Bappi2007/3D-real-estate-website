@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #f5f2eb;
+  --midnight: #101820;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--midnight);
+}
