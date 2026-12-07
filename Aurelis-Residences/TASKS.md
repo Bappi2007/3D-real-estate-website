@@ -18,7 +18,7 @@ All tasks initially unchecked. Time allocations are proposed, not actual progres
 - [x] Top-down floor map and unit cards, hover/tap/keyboard (R3). See [Phase 3 verification](README.md#phase-3-verification-2026-12-08).
 
 ## Phase 4 — Plans (2h)
-- [ ] Labeled detailed SVG plans, facts, booking CTA (R4).
+- [x] Labeled detailed SVG plans, facts, booking CTA (R4). See [Phase 4 verification](README.md#phase-4-verification-2026-12-08).
 
 ## Phase 5 — Tours (2h)
 - [ ] Two true 360° rooms, tabs, drag, loading/fallback, asset attribution (R5).

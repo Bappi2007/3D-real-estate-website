@@ -1,0 +1,275 @@
+.apartment-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(17.5rem, 1fr);
+  gap: clamp(1rem, 3vw, 2.8rem);
+  align-items: start;
+}
+
+.apartment-plan {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #c4c6b9;
+  background: #f8f6ed;
+}
+
+.apartment-plan-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .55rem clamp(.65rem, 2vw, 1.15rem);
+  border-bottom: 1px solid #c4c6b9;
+}
+
+.apartment-plan-header h2 {
+  margin: 0;
+  color: #344a40;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.plan-zoom {
+  display: flex;
+  border: 1px solid #a2a79a;
+}
+
+.plan-zoom button {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: .45rem;
+  color: #20382f;
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.plan-zoom button + button {
+  border-left: 1px solid #a2a79a;
+}
+
+.plan-zoom button:not(:disabled):hover {
+  background: #e2e8da;
+}
+
+.plan-zoom button:disabled {
+  color: #65736b;
+  cursor: default;
+}
+
+.plan-viewport {
+  position: relative;
+  overflow: auto;
+  background:
+    linear-gradient(#536f5b12 1px, transparent 1px),
+    linear-gradient(90deg, #536f5b12 1px, transparent 1px),
+    #f1f1e8;
+  background-size: 24px 24px;
+}
+
+.plan-viewport[data-zoomed="true"] {
+  max-height: min(66vh, 38rem);
+}
+
+.plan-viewport[data-zoomed="false"] .apartment-drawing {
+  max-height: min(60vh, 35rem);
+}
+
+.plan-viewport:focus-visible {
+  outline: 2px solid #76603c;
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.plan-image {
+  min-width: 100%;
+  padding: clamp(.3rem, 1vw, 1rem);
+}
+
+.apartment-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plan-space {
+  fill: #f8f4e9;
+  stroke: #405f53;
+  stroke-width: .48;
+}
+
+.plan-space[data-kind="living"] {
+  fill: #e9e9d8;
+}
+
+.plan-space[data-kind="balcony"] {
+  fill: #d2ddcc;
+}
+
+.plan-space[data-kind="bathroom"],
+.plan-space[data-kind="kitchen"] {
+  fill: #e5eae3;
+}
+
+.plan-space[data-kind="hall"],
+.plan-space[data-kind="entry"] {
+  fill: #efeee3;
+}
+
+.plan-envelope {
+  fill: none;
+  stroke: #294239;
+  stroke-width: .8;
+}
+
+.plan-fixtures {
+  fill: none;
+  stroke: #657b70;
+  stroke-width: .30;
+}
+
+.plan-opening {
+  fill: none;
+  stroke: #f8f4e9;
+  stroke-width: 1.25;
+}
+
+.plan-door {
+  fill: none;
+  stroke: #567166;
+  stroke-width: .35;
+}
+
+.plan-glazing {
+  fill: none;
+  stroke: #467667;
+  stroke-width: .37;
+}
+
+.plan-entry-arrow {
+  fill: none;
+  stroke: #405b50;
+  stroke-width: .5;
+}
+
+.plan-room-label,
+.plan-room-short {
+  fill: #1d352b;
+  font-size: 2.25px;
+  font-weight: 650;
+}
+
+.plan-room-short {
+  display: none;
+}
+
+.plan-room-size {
+  fill: #425e52;
+  font-size: 1.97px;
+}
+
+.plan-dimensions path {
+  fill: none;
+  stroke: #506c60;
+  stroke-width: .32;
+}
+
+.plan-dimensions text {
+  fill: #405b50;
+  font-size: 2.4px;
+  font-weight: 570;
+}
+
+.apartment-plan .floor-caption i {
+  background: #d2ddcc;
+}
+
+.room-schedule {
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
+
+.room-schedule h2 {
+  margin: 0 0 .85rem;
+  font: 400 clamp(1.8rem, 3.5vw, 3rem) / 1.1 var(--serif);
+  letter-spacing: -.04em;
+}
+
+.room-schedule dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(.9rem, 3vw, 2.4rem);
+  margin: 0;
+}
+
+.room-schedule dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .1rem .75rem;
+  padding: .65rem 0;
+  border-top: 1px solid #c4c6b9;
+  font-size: .87rem;
+}
+
+.room-schedule dd {
+  margin: 0;
+  color: #40574c;
+  white-space: nowrap;
+}
+
+.contact-apartment {
+  width: min(100%, 32rem);
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid #75857b;
+  background: #223237;
+}
+
+.contact-apartment h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.contact-apartment p {
+  margin-top: .3rem;
+  color: #e3e7dd;
+  font-size: .9rem;
+}
+
+.contact-apartment a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .45rem;
+  color: var(--champagne);
+  font-size: .86rem;
+}
+
+.contact-apartment a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 850px) {
+  .apartment-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .room-schedule dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .plan-viewport[data-zoomed="false"] .plan-room-label,
+  .plan-viewport[data-zoomed="false"] .plan-room-size {
+    display: none;
+  }
+
+  .plan-viewport[data-zoomed="false"] .plan-room-short {
+    display: inline;
+    font-size: 3.25px;
+  }
+
+  .room-schedule dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

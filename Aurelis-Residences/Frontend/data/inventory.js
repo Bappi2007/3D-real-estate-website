@@ -3,10 +3,10 @@ export const levelNumbers = Array.from({ length: 15 }, (_, index) => index + 1);
 export const defaultFloor = { tower: "A", level: 10 };
 
 const layouts = [
-  { type: "2 Bed Garden", area: 105, bedrooms: 2, bathrooms: 2, balconies: 1 },
-  { type: "3 Bed Corner", area: 145, bedrooms: 3, bathrooms: 3, balconies: 2 },
-  { type: "3 Bed Signature", area: 160, bedrooms: 3, bathrooms: 3, balconies: 2 },
-  { type: "4 Bed Grand", area: 195, bedrooms: 4, bathrooms: 4, balconies: 3 },
+  { layoutId: "garden", type: "2 Bed Garden", area: 105, bedrooms: 2, bathrooms: 2, balconies: 1 },
+  { layoutId: "corner", type: "3 Bed Corner", area: 145, bedrooms: 3, bathrooms: 3, balconies: 2 },
+  { layoutId: "signature", type: "3 Bed Signature", area: 160, bedrooms: 3, bathrooms: 3, balconies: 2 },
+  { layoutId: "grand", type: "4 Bed Grand", area: 195, bedrooms: 4, bathrooms: 4, balconies: 3 },
 ];
 
 export function getFloor(tower, level) {

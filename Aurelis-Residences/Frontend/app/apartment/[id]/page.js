@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ApartmentDrawing from "@/components/floorplan/apartment-drawing";
+import ApartmentPlanViewer from "@/components/floorplan/apartment-plan-viewer";
 import ApartmentFacts, { Availability } from "@/components/property/apartment-facts";
 import SiteHeader from "@/components/ui/site-header";
 import { floorHref, getApartment } from "@/data/inventory";
+import { formatSpaceSize, getApartmentPlan } from "@/data/plans";
 
 export async function generateMetadata({ params }) {
   const apartment = getApartment((await params).id);
@@ -14,6 +17,9 @@ export async function generateMetadata({ params }) {
 export default async function ApartmentPage({ params }) {
   const apartment = getApartment((await params).id);
   if (!apartment) notFound();
+
+  const plan = getApartmentPlan(apartment.layoutId);
+  const viewingHref = apartment.available ? "/contact?apartmentId=" + apartment.id : "/contact";
 
   return (
     <>
@@ -30,14 +36,33 @@ export default async function ApartmentPage({ params }) {
             <p>Tower {apartment.tower} · Level {apartment.level}</p>
             <h1>Apartment {apartment.number}</h1>
           </header>
-          <section className="unit-details apartment-preview" aria-labelledby="apartment-type">
-            <div className="unit-details-header">
-              <p>{apartment.id}</p>
-              <Availability available={apartment.available} />
-            </div>
-            <h2 id="apartment-type">{apartment.type}</h2>
-            <ApartmentFacts apartment={apartment} />
-            <p className="apartment-note">The detailed apartment plan is coming in the next phase.</p>
+          <div className="apartment-layout">
+            <ApartmentPlanViewer>
+              <ApartmentDrawing plan={plan} apartment={apartment} />
+            </ApartmentPlanViewer>
+            <section className="unit-details" aria-labelledby="apartment-type">
+              <div className="unit-details-header">
+                <p>{apartment.id}</p>
+                <Availability available={apartment.available} />
+              </div>
+              <h2 id="apartment-type">{apartment.type}</h2>
+              <ApartmentFacts apartment={apartment} />
+              <Link className="primary-link" href={viewingHref}>
+                {apartment.available ? "Book a viewing" : "Make a general enquiry"}
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </section>
+          </div>
+          <section className="room-schedule" aria-labelledby="room-schedule-title">
+            <h2 id="room-schedule-title">Room dimensions</h2>
+            <dl>
+              {plan.spaces.map((space) => (
+                <div key={space.name}>
+                  <dt>{space.name}</dt>
+                  <dd>{formatSpaceSize(space)}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
         </div>
       </main>

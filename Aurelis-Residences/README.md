@@ -1,6 +1,6 @@
 # Aurelis Residences
 
-A fictional luxury twin-tower development with an interactive 3D exterior, navigable floor maps, and a viewing-request API. Both towers have 15 levels and four apartments per floor. Detailed apartment plans, tours, and the browser enquiry form are scheduled in [TASKS.md](TASKS.md). All property information is illustrative.
+A fictional luxury twin-tower development with an interactive 3D exterior, navigable floor maps, and a viewing-request API. Both towers have 15 levels and four apartments per floor. Each apartment has a detailed plan, room dimensions, and a viewing link. The 360° tours and browser enquiry form are scheduled in [TASKS.md](TASKS.md). All property information is illustrative.
 
 ## Local setup
 
@@ -80,6 +80,12 @@ Run `npm run lint` and `npm run build` from `Frontend/` and `bun test` from `Bac
 - Chrome 158 verified the exact gold floor highlight, direct floor picking, drag threshold, linked floor route, refresh, and browser back and forward. All four apartment types showed the expected facts and availability through hover and keyboard focus.
 - Emulated mobile checks covered direct taps in the 3D scene and on the floor map. Floor and unit selection also worked with WebGL or JavaScript disabled. Invalid floor and apartment URLs returned a 404 with a link back to the towers.
 
+### Phase 4 verification (2026-12-08)
+
+- `npm.cmd run lint` and `npm.cmd run build` passed. Checked all 120 apartments against the four layout definitions for bedroom, bathroom, and balcony counts, consistent room dimensions, and non-overlapping plan geometry.
+- Chrome 158 verified all four original SVG plans, apartment facts, the room list, and navigation back to the selected floor. Available apartments preserve their unit ID in the viewing link. Unavailable apartments link to a general enquiry.
+- Browser checks covered emulated mobile, keyboard and touch zoom up to 200%, zoom reset, JavaScript-disabled access, and invalid apartment URLs. The contact page shows the selected unit context, with form submission scheduled for Phase 6.
+
 ## Deployment
 
 Deployment and paid services require explicit approval.
@@ -91,4 +97,4 @@ Deployment and paid services require explicit approval.
 
 ## Assets and licenses
 
-The tower geometry, landscaping, and materials are project-authored and generated in `Frontend/components/three/twin-towers.js`. The desktop and portrait WebP stills in `Frontend/public/images/` are unretouched captures of that scene. The homepage uses system fonts. These assets have no third-party source.
+The tower geometry, landscaping, and materials are project-authored and generated in `Frontend/components/three/twin-towers.js`. The desktop and portrait WebP stills in `Frontend/public/images/` are unretouched captures of that scene. The apartment plans are project-authored SVG drawings built from `Frontend/data/plans.js`. The homepage uses system fonts. These assets have no third-party source.
