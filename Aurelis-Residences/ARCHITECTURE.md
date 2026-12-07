@@ -18,9 +18,11 @@ Backend/
   .env.example
   package.json
   Dockerfile
-AGENTS.md
 README.md
-PRD.md DESIGN.md ARCHITECTURE.md THREEJS.md BACKEND.md WORKFLOW.md DEPLOYMENT.md TASKS.md
+Aurelis-Residences/
+  AGENTS.md
+  README.md
+  PRD.md DESIGN.md ARCHITECTURE.md THREEJS.md BACKEND.md WORKFLOW.md DEPLOYMENT.md TASKS.md
 ```
 
 ## Boundaries

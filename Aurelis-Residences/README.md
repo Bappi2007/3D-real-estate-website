@@ -6,7 +6,7 @@ A fictional luxury twin-tower development with an interactive 3D exterior, navig
 
 Install Node.js 24 and Bun 1.4.5. The lockfiles pin the JavaScript dependencies.
 
-From this directory, start the frontend in one terminal.
+From the `3D-real-estate-website` repository root, start the frontend in one terminal.
 
 ```sh
 cd Frontend
@@ -15,7 +15,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-In a second terminal, configure and start the backend.
+In a second terminal at the repository root, configure and start the backend.
 
 ```sh
 cd Backend
@@ -103,8 +103,8 @@ Run `npm run lint` and `npm run build` from `Frontend/` and `bun test` from `Bac
 
 Deployment and paid services require explicit approval.
 
-1. Select a backend host that permits outbound SMTP to Gmail on port 465 or 587. Provision a Bun service or build the included Dockerfile using `Aurelis-Residences/Backend` as the build context. Set environment variables in host settings, enable HTTPS, and configure `/health` as the health check. Render free web services block both SMTP ports. [Render SMTP policy](https://render.com/articles/can-i-send-email-over-smtp-from-render)
-2. Import the repository in Vercel using `Aurelis-Residences/Frontend` as the root and the Next.js preset. Set `NEXT_PUBLIC_API_BASE_URL` to the backend HTTPS URL before the build.
+1. Select a backend host that permits outbound SMTP to Gmail on port 465 or 587. Provision a Bun service or build the included Dockerfile using `Backend` as the build context. Set environment variables in host settings, enable HTTPS, and configure `/health` as the health check. Render free web services block both SMTP ports. [Render SMTP policy](https://render.com/articles/can-i-send-email-over-smtp-from-render)
+2. Import the repository in Vercel using `Frontend` as the root and the Next.js preset. Set `NEXT_PUBLIC_API_BASE_URL` to the backend HTTPS URL before the build.
 3. Set backend `FRONTEND_ORIGIN` to the exact frontend HTTPS origin. Verify CORS preflight, SMTP connectivity, and actual receipt from the deployed application before release. Repeat browser and route verification when the remaining phases are implemented.
 4. Review the staged diff and scan tracked files and history for credentials before publishing. Keep personal data and inbox evidence out of the public repository.
 
