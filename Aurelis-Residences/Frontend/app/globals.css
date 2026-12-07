@@ -26,12 +26,16 @@ body {
   z-index: 5;
   inset: 1rem auto auto 1rem;
   transform: translateY(-200%);
+  opacity: 0;
+  pointer-events: none;
   padding: .75rem 1rem;
   background: var(--paper);
   color: var(--midnight);
 }
 
 .skip-link:focus {
+  opacity: 1;
+  pointer-events: auto;
   transform: none;
 }
 

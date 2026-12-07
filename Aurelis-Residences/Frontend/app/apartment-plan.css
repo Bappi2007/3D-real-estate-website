@@ -215,39 +215,6 @@
   white-space: nowrap;
 }
 
-.contact-apartment {
-  width: min(100%, 32rem);
-  margin-top: 1.5rem;
-  padding: 1rem 1.2rem;
-  border: 1px solid #75857b;
-  background: #223237;
-}
-
-.contact-apartment h2 {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 650;
-}
-
-.contact-apartment p {
-  margin-top: .3rem;
-  color: #e3e7dd;
-  font-size: .9rem;
-}
-
-.contact-apartment a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: .45rem;
-  color: var(--champagne);
-  font-size: .86rem;
-}
-
-.contact-apartment a:hover {
-  text-decoration: underline;
-}
-
 @media (max-width: 850px) {
   .apartment-layout {
     grid-template-columns: minmax(0, 1fr);

@@ -24,8 +24,8 @@ All tasks initially unchecked. Time allocations are proposed, not actual progres
 - [x] Two true 360° rooms, tabs, drag, loading/fallback, asset attribution (R5). See [Phase 5 verification](README.md#phase-5-verification-2026-12-08).
 
 ## Phase 6 — Contact and polish (3h)
-- [ ] Connect form to Elysia, validate all fields, truthful success/errors (R6).
-- [ ] Responsive layouts, keyboard, reduced motion, loading/performance. Optional lighting/camera transitions only if P0 passes.
+- [x] Connect form to Elysia, validate all fields, and verify success and errors with a test mailer (R6). Real inbox receipt remains a release check.
+- [x] Verify responsive contact layout, keyboard focus, and loading feedback. Existing 3D reduced-motion and fallback checks are recorded above. See [Phase 6 verification](README.md#phase-6-verification-2026-12-08).
 
 ## Phase 7 — Deployment and QA (2h)
 - [ ] Deploy frontend and final backend, verify production CORS and real inbox receipt (R7/R8).

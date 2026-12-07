@@ -1,6 +1,6 @@
 # Aurelis Residences
 
-A fictional luxury twin-tower development with an interactive 3D exterior, navigable floor maps, and a viewing-request API. Both towers have 15 levels and four apartments per floor. Each apartment has a detailed plan, room dimensions, a 360° tour of the living area and bedroom, and a viewing link. The browser enquiry form is scheduled in [TASKS.md](TASKS.md). All property information is illustrative.
+A fictional luxury twin-tower development with an interactive 3D exterior, navigable floor maps, and a viewing-request API. Both towers have 15 levels and four apartments per floor. Each apartment has a detailed plan, room dimensions, a 360° tour of the living area and bedroom, and a viewing link. The viewing enquiry form submits to the Elysia API. All property information is illustrative.
 
 ## Local setup
 
@@ -25,7 +25,7 @@ cp .env.example .env
 bun run start
 ```
 
-Open the frontend at http://localhost:3000. In Windows PowerShell, use `npm.cmd run dev` from `Frontend`. The exterior runs independently of the backend. Check API process liveness with `curl -i http://localhost:3001/health`.
+Open the frontend at http://localhost:3000 and the viewing form at http://localhost:3000/contact. In Windows PowerShell, use `npm.cmd run dev` from `Frontend`. For the form, keep the backend running and use the exact origin in `FRONTEND_ORIGIN`. Check API process liveness with `curl -i http://localhost:3001/health`.
 
 ## Architecture
 
@@ -38,6 +38,7 @@ Open the frontend at http://localhost:3000. In Windows PowerShell, use `npm.cmd 
 | Package | Variable | Purpose |
 | --- | --- | --- |
 | Frontend | `NEXT_PUBLIC_API_BASE_URL` | Public backend base URL. Set before building. |
+| Frontend | `PROJECT_TIMEZONE` (optional) | Preferred date cutoff. Set to match the backend when using a timezone other than `Asia/Kolkata`. |
 | Backend | `PORT`, `HOST` | Listen address. Use the host-provided port in production and bind to all interfaces. |
 | Backend | `FRONTEND_ORIGIN` | Exact frontend origin, including scheme and local port where applicable. |
 | Backend | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` | Gmail defaults to implicit TLS on 465. For 587, set `SMTP_SECURE=false` to require STARTTLS. |
@@ -84,13 +85,19 @@ Run `npm run lint` and `npm run build` from `Frontend/` and `bun test` from `Bac
 
 - `npm.cmd run lint` and `npm.cmd run build` passed. Checked all 120 apartments against the four layout definitions for bedroom, bathroom, and balcony counts, consistent room dimensions, and non-overlapping plan geometry.
 - Chrome 158 verified all four original SVG plans, apartment facts, the room list, and navigation back to the selected floor. Available apartments preserve their unit ID in the viewing link. Unavailable apartments link to a general enquiry.
-- Browser checks covered emulated mobile, keyboard and touch zoom up to 200%, zoom reset, JavaScript-disabled access, and invalid apartment URLs. The contact page shows the selected unit context, with form submission scheduled for Phase 6.
+- Browser checks covered emulated mobile, keyboard and touch zoom up to 200%, zoom reset, JavaScript-disabled access, and invalid apartment URLs. The viewing link carries the selected unit into the contact page.
 
 ### Phase 5 verification (2026-12-08)
 
 - `npm.cmd run lint` and `npm.cmd run build` passed. Verified plan-derived room dimensions and a corresponding still for both rooms across all 120 apartments.
 - Chrome 158 verified a full 360° turn in each room with the camera at a fixed position, clamped vertical movement, mouse drag, keyboard controls, zoom and reset, and deep links. The camera stays still without input.
 - Emulated touch verified drag and restoring normal scrolling at 360 px. Room links and booking navigation worked with JavaScript disabled. Tests covered WebGL unavailable, deliberate context loss and recovery, and invalid room or apartment routes. Physical mobile GPU performance remains unmeasured.
+
+### Phase 6 verification (2026-12-08)
+
+- `npm.cmd run lint`, `npm.cmd run build`, and all 22 `bun.cmd test` cases passed. Checked the property-timezone date cutoff and API URL validation separately.
+- Chrome 158 exercised the viewing form against a temporary Elysia listener with a test mailer. Checks covered apartment context, general enquiries, field validation and focus, a single POST on rapid double-submit, successful API acceptance, SMTP failure, rate limiting, timeout, and network or unexpected response errors. Failed requests kept the entered values and timed-out requests were not automatically retried.
+- Reviewed the form at desktop and emulated mobile widths. With JavaScript disabled, the form explains how to enable submission. The test mailer sent no email. A real inbox receipt from the browser form and the hosted SMTP path remain release verification items.
 
 ## Deployment
 
