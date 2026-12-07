@@ -1,6 +1,6 @@
 # Aurelis Residences
 
-A fictional luxury twin-tower development. The initial implementation covers the Next.js foundation and the viewing-request API. The 3D property journey and browser contact form are scheduled in [TASKS.md](TASKS.md). All property information is illustrative.
+A fictional luxury twin-tower development with an interactive 3D exterior and a viewing-request API. The homepage links to About and a contact preview. Floor exploration and the browser enquiry form are scheduled in [TASKS.md](TASKS.md). All property information is illustrative.
 
 ## Local setup
 
@@ -25,11 +25,11 @@ cp .env.example .env
 bun run start
 ```
 
-Open the frontend at http://localhost:3000 and check the API with `curl -i http://localhost:3001/health`. Health reports process liveness. The API validates required settings at startup.
+Open the frontend at http://localhost:3000. In Windows PowerShell, use `npm.cmd run dev` from `Frontend`. The exterior runs independently of the backend. Check API process liveness with `curl -i http://localhost:3001/health`.
 
 ## Architecture
 
-- **Frontend** uses Next.js 16.5.1, React 19.3.1, Tailwind CSS 4.3.3, and JavaScript with the App Router. Three.js, React Three Fiber, and Drei are installed for the later scene phases.
+- **Frontend** uses Next.js 16.5.1, React 19.3.1, Tailwind CSS 4.3.3, and JavaScript with the App Router. The server renders the homepage shell and poster. A browser-only React Three Fiber scene uses Three.js and Drei to render the towers and handle orbit controls.
 - **Backend** runs JavaScript on Bun with Elysia 1.4.32 and Nodemailer 10.6.4. Elysia validates JSON, applies CORS and rate limits, and sends a plain-text enquiry through TLS SMTP. The API returns success when SMTP accepts the configured recipient. Inbox delivery is verified separately.
 - Rate limits are five attempts per source IP and 100 total per fixed 15-minute window, per process. Behind a proxy, visitors may share its connection IP. Configure a trusted client IP mechanism only after verifying the selected host's proxy behavior. Logs contain request ID, status, and duration.
 
@@ -66,7 +66,13 @@ Run `npm run lint` and `npm run build` from `Frontend/` and `bun test` from `Bac
 
 - `npm run lint` passed without warnings. `NEXT_TELEMETRY_DISABLED=1 npm run build` passed and prerendered the landing page. The scripts use Webpack because this workspace blocked Turbopack's internal worker port.
 - `bun test` passed 22 tests with Bun 1.4.5. A loopback HTTP smoke check returned 200 for health, 422 for an invalid request, and 413 for an oversized request.
-- SMTP authentication, inbox receipt, and hosted runtime egress remain unverified. Phase 2 is held at the hosted SMTP gate.
+- Local Gmail SMTP authentication succeeded with the configured app password. Record inbox receipt separately from SMTP acceptance. Hosted SMTP verification remains open while frontend development proceeds.
+
+### Phase 2 verification (2026-12-08)
+
+- `npm.cmd run lint` and `npm.cmd run build` passed on Windows with Node.js 24.15.0. The build prerendered `/` and `/contact`.
+- Chrome 158 with software WebGL rendered both towers at 1440×900, 1024×768, 390×844, and 360×800. Browser checks passed for mouse drag and wheel zoom, keyboard camera controls, reset, About and contact navigation, and no horizontal overflow.
+- Emulated touch passed normal scrolling, drag, pinch, and leaving exploration mode. Reduced motion, disabled JavaScript, disabled WebGL, and forced WebGL context loss with retry were checked. Physical mobile GPUs and frame rates remain unmeasured.
 
 ## Deployment
 
@@ -79,4 +85,4 @@ Deployment and paid services require explicit approval.
 
 ## Assets and licenses
 
-This phase uses system fonts and project-authored markup and CSS. No external images, models, textures, or panoramas are included. Record the creator, source, license, and modifications for each asset when it is added.
+The tower geometry, landscaping, and materials are project-authored and generated in `Frontend/components/three/twin-towers.js`. The desktop and portrait WebP stills in `Frontend/public/images/` are unretouched captures of that scene. The homepage uses system fonts. These assets have no third-party source.

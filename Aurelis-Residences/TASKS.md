@@ -10,8 +10,8 @@ All tasks initially unchecked. Time allocations are proposed, not actual progres
 - [ ] Deploy minimal backend with approval; verify real hosted email. Resolve blocked SMTP before polish.
 
 ## Phase 2 — Hero (4h)
-- [ ] Build two procedural towers, landscaping, camera controls, semantic hero/nav/CTA (R1).
-- [ ] Verify orbit on mouse/touch and fallback.
+- [x] Build two procedural towers, landscaping, camera controls, semantic hero/nav/CTA (R1).
+- [x] Verify orbit on mouse and emulated touch, keyboard controls, and WebGL fallback. See [Phase 2 verification](README.md#phase-2-verification-2026-12-08).
 
 ## Phase 3 — Floor and units (3h)
 - [ ] Deterministic inventory, tower/level selection, highlight, route (R2).

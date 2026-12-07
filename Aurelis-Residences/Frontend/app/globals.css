@@ -3,9 +3,391 @@
 :root {
   --ivory: #f5f2eb;
   --midnight: #101820;
+  --champagne: #d4b780;
+  --paper: #f8f4e9;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
 }
 
 body {
+  margin: 0;
+  background: var(--midnight);
+  color: var(--paper);
+  font-family: system-ui, sans-serif;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 5px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 5;
+  inset: 1rem auto auto 1rem;
+  transform: translateY(-200%);
+  padding: .75rem 1rem;
+  background: var(--paper);
+  color: var(--midnight);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5.25rem;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid rgb(248 244 233 / 19%);
+}
+
+.wordmark {
+  display: inline-flex;
+  gap: .7rem;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  line-height: .95;
+}
+
+.wordmark small {
+  display: block;
+  margin-top: .33rem;
+  font: 600 .49rem / 1 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .27em;
+}
+
+.wordmark-icon {
+  position: relative;
+  width: 23px;
+  height: 23px;
+  border-bottom: 1px solid var(--champagne);
+}
+
+.wordmark-icon::before,
+.wordmark-icon::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 7px;
+  border: 1px solid var(--champagne);
+  border-bottom: 0;
+  transform: skewY(-16deg);
+}
+
+.wordmark-icon::before {
+  left: 3px;
+  height: 18px;
+}
+
+.wordmark-icon::after {
+  right: 3px;
+  height: 13px;
+}
+
+.site-header nav {
+  display: flex;
+  gap: clamp(1rem, 3.4vw, 3rem);
+  align-items: center;
+}
+
+.site-header nav a {
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: .88rem;
+  font-weight: 520;
+}
+
+.site-header nav a:hover {
+  color: var(--champagne);
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: max(46rem, 100svh);
+  display: grid;
+  align-items: center;
+  overflow: clip;
+  background: #19262b;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(14 23 28 / 63%), transparent 21%, transparent 74%, rgb(14 23 28 / 68%)),
+    linear-gradient(90deg, #152024 0%, rgb(21 32 36 / 94%) 16%, rgb(21 32 36 / 70%) 29%, transparent 57%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin: 3rem var(--gutter) 2rem;
+  pointer-events: none;
+}
+
+.hero h1,
+.about h2,
+.contact-page h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.063em;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(4.65rem, 8vw, 9.25rem);
+  line-height: .83;
+}
+
+.hero h1 em {
+  display: block;
+  margin-top: .12em;
+  color: var(--champagne);
+  font-weight: 400;
+}
+
+.hero-content p {
+  margin: 1.7rem 0 1.55rem;
+  color: #e7e5db;
+  font-size: clamp(.94rem, 1.4vw, 1.15rem);
+}
+
+.primary-link {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.7rem;
+  padding: .7rem 1.1rem .7rem 1.25rem;
+  border: 1px solid var(--champagne);
+  background: var(--champagne);
+  color: var(--midnight);
+  font-size: .9rem;
+  font-weight: 650;
+  pointer-events: auto;
+}
+
+.primary-link:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+
+.primary-link span {
+  font-size: 1.15em;
+}
+
+.exterior-viewer {
+  position: absolute;
+  inset: 0;
+}
+
+.exterior-figure {
+  position: absolute;
+  inset: 0 0 0 25%;
+  mask-image: linear-gradient(90deg, transparent, #000 19%);
+  background: radial-gradient(ellipse at 50% 52%, #84928b, #415354 70%, #263839);
+}
+
+.exterior-poster,
+.exterior-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.exterior-poster {
+  background: url("/images/aurelis-exterior.webp") center / cover no-repeat;
+}
+
+.exterior-canvas {
+  visibility: hidden;
+}
+
+[data-scene="ready"] .exterior-canvas {
+  visibility: visible;
+}
+
+[data-scene="ready"] .exterior-poster {
+  visibility: hidden;
+}
+
+.exterior-toolbar {
+  position: absolute;
+  z-index: 2;
+  inset: auto var(--gutter) 1.35rem auto;
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+}
+
+.exterior-toolbar p {
+  margin: 0;
+  color: #f4eee2;
+  font-size: .76rem;
+  text-shadow: 0 1px 5px #101820;
+}
+
+.camera-buttons {
+  display: flex;
+  align-items: center;
+  background: #172328;
+  border: 1px solid #7d8680;
+}
+
+.camera-buttons button,
+.touch-toggle,
+.retry-button {
+  min-height: 44px;
+  padding: 0 .75rem;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
+.camera-buttons button {
+  min-width: 44px;
+  color: var(--paper);
+}
+
+.camera-buttons button + button {
+  border-left: 1px solid #586261;
+}
+
+.camera-buttons button:hover,
+.touch-toggle:hover,
+.retry-button:hover {
+  color: var(--champagne);
+  background: #27383c;
+}
+
+.touch-toggle,
+.retry-button {
+  color: var(--paper);
+  background: #172328;
+  border: 1px solid #7d8680;
+}
+
+.touch-toggle {
+  display: none;
+}
+
+.about {
+  scroll-margin-top: 1rem;
+  padding: clamp(3.5rem, 8vw, 8rem) var(--gutter);
   background: var(--ivory);
   color: var(--midnight);
+}
+
+.about h2,
+.contact-page h1 {
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: 1;
+}
+
+.about p,
+.contact-page p {
+  max-width: 34rem;
+  margin: 1.2rem 0 0;
+  line-height: 1.65;
+}
+
+.about .property-note {
+  color: #505d55;
+  font-size: .82rem;
+}
+
+.contact-page {
+  min-height: 100svh;
+  padding: clamp(9rem, 23vh, 16rem) var(--gutter) 5rem;
+  background: #19262b;
+}
+
+.contact-page .primary-link {
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    min-height: 4.25rem;
+  }
+
+  .hero {
+    min-height: max(42rem, 100svh);
+    align-items: start;
+  }
+
+  .hero::after {
+    background:
+      linear-gradient(180deg, #19262b 10%, rgb(25 38 43 / 94%) 24%, transparent 56%, transparent 76%, rgb(14 23 28 / 82%));
+  }
+
+  .hero-content {
+    margin-block: 6.4rem 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.5rem, 11.5vw, 5.8rem);
+  }
+
+  .hero-content p {
+    margin-block: 1.1rem 1rem;
+  }
+
+  .exterior-figure {
+    inset: 23% 0 0;
+    mask-image: linear-gradient(180deg, transparent, #000 18%);
+  }
+
+  .exterior-poster {
+    background-image: url('/images/aurelis-exterior-portrait.webp');
+    background-position: center 65%;
+  }
+
+  .exterior-toolbar {
+    inset: auto var(--gutter) .9rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .35rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .orbit-hint {
+    display: none;
+  }
+
+  .touch-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .exterior-viewer[data-touch-active="false"] .exterior-canvas {
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .exterior-toolbar {
+    inset-inline: .8rem;
+  }
+
+  .camera-buttons button {
+    padding-inline: .55rem;
+  }
 }
