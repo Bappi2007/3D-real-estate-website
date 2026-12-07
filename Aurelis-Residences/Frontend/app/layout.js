@@ -1,6 +1,7 @@
 import "./globals.css";
 import "./property.css";
 import "./apartment-plan.css";
+import "./tour.css";
 
 export const metadata = {
   title: "Aurelis Residences",

@@ -15,11 +15,14 @@ export default function PropertyExplorer({ children }) {
 
   const selectFloor = useCallback((tower, level) => {
     const url = new URL(window.location.href);
-    if (url.searchParams.get("tower") === tower && url.searchParams.get("level") === String(level)) {
-      return;
-    }
-    url.searchParams.set("tower", tower);
-    url.searchParams.set("level", level);
+    const currentTower = url.searchParams.get("tower") ?? defaultFloor.tower;
+    const currentLevel = url.searchParams.get("level") ?? String(defaultFloor.level);
+    const nextTower = tower ?? currentTower;
+    const nextLevel = level === undefined ? currentLevel : String(level);
+    if (currentTower === nextTower && currentLevel === nextLevel) return;
+
+    url.searchParams.set("tower", nextTower);
+    url.searchParams.set("level", nextLevel);
     window.history.pushState(null, "", url);
   }, []);
 
@@ -37,7 +40,7 @@ export default function PropertyExplorer({ children }) {
             <select
               name="tower"
               value={floor.tower}
-              onChange={(event) => selectFloor(event.target.value, floor.level)}
+              onChange={(event) => selectFloor(event.target.value)}
             >
               {towerIds.map((tower) => <option key={tower} value={tower}>Tower {tower}</option>)}
             </select>
@@ -47,7 +50,7 @@ export default function PropertyExplorer({ children }) {
             <select
               name="level"
               value={floor.level}
-              onChange={(event) => selectFloor(floor.tower, Number(event.target.value))}
+              onChange={(event) => selectFloor(undefined, Number(event.target.value))}
             >
               {levelNumbers.map((level) => <option key={level} value={level}>Level {level}</option>)}
             </select>

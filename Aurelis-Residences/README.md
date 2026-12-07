@@ -1,6 +1,6 @@
 # Aurelis Residences
 
-A fictional luxury twin-tower development with an interactive 3D exterior, navigable floor maps, and a viewing-request API. Both towers have 15 levels and four apartments per floor. Each apartment has a detailed plan, room dimensions, and a viewing link. The 360° tours and browser enquiry form are scheduled in [TASKS.md](TASKS.md). All property information is illustrative.
+A fictional luxury twin-tower development with an interactive 3D exterior, navigable floor maps, and a viewing-request API. Both towers have 15 levels and four apartments per floor. Each apartment has a detailed plan, room dimensions, a 360° tour of the living area and bedroom, and a viewing link. The browser enquiry form is scheduled in [TASKS.md](TASKS.md). All property information is illustrative.
 
 ## Local setup
 
@@ -86,6 +86,12 @@ Run `npm run lint` and `npm run build` from `Frontend/` and `bun test` from `Bac
 - Chrome 158 verified all four original SVG plans, apartment facts, the room list, and navigation back to the selected floor. Available apartments preserve their unit ID in the viewing link. Unavailable apartments link to a general enquiry.
 - Browser checks covered emulated mobile, keyboard and touch zoom up to 200%, zoom reset, JavaScript-disabled access, and invalid apartment URLs. The contact page shows the selected unit context, with form submission scheduled for Phase 6.
 
+### Phase 5 verification (2026-12-08)
+
+- `npm.cmd run lint` and `npm.cmd run build` passed. Verified plan-derived room dimensions and a corresponding still for both rooms across all 120 apartments.
+- Chrome 158 verified a full 360° turn in each room with the camera at a fixed position, clamped vertical movement, mouse drag, keyboard controls, zoom and reset, and deep links. The camera stays still without input.
+- Emulated touch verified drag and restoring normal scrolling at 360 px. Room links and booking navigation worked with JavaScript disabled. Tests covered WebGL unavailable, deliberate context loss and recovery, and invalid room or apartment routes. Physical mobile GPU performance remains unmeasured.
+
 ## Deployment
 
 Deployment and paid services require explicit approval.
@@ -97,4 +103,4 @@ Deployment and paid services require explicit approval.
 
 ## Assets and licenses
 
-The tower geometry, landscaping, and materials are project-authored and generated in `Frontend/components/three/twin-towers.js`. The desktop and portrait WebP stills in `Frontend/public/images/` are unretouched captures of that scene. The apartment plans are project-authored SVG drawings built from `Frontend/data/plans.js`. The homepage uses system fonts. These assets have no third-party source.
+The tower geometry, landscaping, and materials are project-authored and generated in `Frontend/components/three/twin-towers.js`. The desktop and portrait WebP stills in `Frontend/public/images/` are unretouched captures of that scene. The apartment plans are project-authored SVG drawings built from `Frontend/data/plans.js`. The tours use original procedural Three.js interiors in `Frontend/components/tour/room-interior.js`, sized from the apartment plans. The eight WebP files in `Frontend/public/images/tours/` are direct camera captures of those rooms for 2D fallback. The homepage uses system fonts. These assets have no third-party source.

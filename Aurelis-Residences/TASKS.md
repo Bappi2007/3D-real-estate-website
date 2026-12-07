@@ -21,7 +21,7 @@ All tasks initially unchecked. Time allocations are proposed, not actual progres
 - [x] Labeled detailed SVG plans, facts, booking CTA (R4). See [Phase 4 verification](README.md#phase-4-verification-2026-12-08).
 
 ## Phase 5 — Tours (2h)
-- [ ] Two true 360° rooms, tabs, drag, loading/fallback, asset attribution (R5).
+- [x] Two true 360° rooms, tabs, drag, loading/fallback, asset attribution (R5). See [Phase 5 verification](README.md#phase-5-verification-2026-12-08).
 
 ## Phase 6 — Contact and polish (3h)
 - [ ] Connect form to Elysia, validate all fields, truthful success/errors (R6).

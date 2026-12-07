@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import ApartmentDrawing from "@/components/floorplan/apartment-drawing";
 import ApartmentPlanViewer from "@/components/floorplan/apartment-plan-viewer";
 import ApartmentFacts, { Availability } from "@/components/property/apartment-facts";
+import ViewingLink from "@/components/property/viewing-link";
 import SiteHeader from "@/components/ui/site-header";
 import { floorHref, getApartment } from "@/data/inventory";
 import { formatSpaceSize, getApartmentPlan } from "@/data/plans";
@@ -19,7 +20,6 @@ export default async function ApartmentPage({ params }) {
   if (!apartment) notFound();
 
   const plan = getApartmentPlan(apartment.layoutId);
-  const viewingHref = apartment.available ? "/contact?apartmentId=" + apartment.id : "/contact";
 
   return (
     <>
@@ -47,10 +47,12 @@ export default async function ApartmentPage({ params }) {
               </div>
               <h2 id="apartment-type">{apartment.type}</h2>
               <ApartmentFacts apartment={apartment} />
-              <Link className="primary-link" href={viewingHref}>
-                {apartment.available ? "Book a viewing" : "Make a general enquiry"}
-                <span aria-hidden="true">↗</span>
-              </Link>
+              <div className="apartment-actions">
+                <ViewingLink apartment={apartment} />
+                <Link className="tour-plan-link" href={"/apartment/" + apartment.id + "/tour"}>
+                  Take the 360° tour <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
             </section>
           </div>
           <section className="room-schedule" aria-labelledby="room-schedule-title">
