@@ -1,9 +1,11 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
-import { Object3D } from "three";
+import { Edges } from "@react-three/drei";
+import { useLayoutEffect, useRef, useState } from "react";
+import { BoxGeometry, MeshBasicMaterial, Object3D } from "three";
+import { levelNumbers, towerIds } from "@/data/inventory";
 
-const storeys = 15;
+const storeys = levelNumbers.length;
 const storeyHeight = 3.2;
 const podiumHeight = 1;
 const towerWidth = 20.8;
@@ -97,14 +99,14 @@ function towerGeometry(tower, level) {
 }
 
 const towerLevels = [0, 1].map((tower) =>
-  Array.from({ length: storeys }, (_, index) => towerGeometry(tower, index + 1)),
+  levelNumbers.map((level) => towerGeometry(tower, level)),
 );
 
 // Batch the façade across both towers by finish, while preserving each floor's
 // world-space identity for the Phase 3 selection geometry.
 const towers = [
-  { id: "A", x: -15.7, z: -3.3 },
-  { id: "B", x: 15.7, z: 3.3 },
+  { id: towerIds[0], x: -15.7, z: -3.3 },
+  { id: towerIds[1], x: 15.7, z: 3.3 },
 ];
 
 const exteriorBatches = Object.fromEntries(Object.keys(finishes).map((finish) => [finish, []]));
@@ -202,20 +204,58 @@ function InstanceBatch({ parts, finish }) {
   );
 }
 
-export default function TwinTowers() {
+function FloorBand({ floor, selected }) {
+  return (
+    <mesh position={[floor.x, floor.y, floor.z]}>
+      <boxGeometry args={[towerWidth + 0.78, storeyHeight - 0.11, towerDepth + 0.78]} />
+      <meshBasicMaterial
+        color={selected ? "#f5c871" : "#e7efec"}
+        transparent
+        opacity={selected ? 0.42 : 0.17}
+        depthWrite={false}
+      />
+      <Edges color={selected ? "#ffe0a1" : "#e7efec"} />
+    </mesh>
+  );
+}
+
+const floorHitGeometry = new BoxGeometry(towerWidth + 0.46, storeyHeight, towerDepth + 0.46);
+const floorHitMaterial = new MeshBasicMaterial({ visible: false });
+
+export default function TwinTowers({ floor, onFloorSelect }) {
+  const [hovered, setHovered] = useState(null);
+  const selected = levels.find(({ tower, level }) => tower === floor.tower && level === floor.level);
+
   return (
     <group>
       {Object.entries(exteriorBatches).map(([finish, parts]) => (
         <InstanceBatch key={finish} parts={parts} finish={finishes[finish]} />
       ))}
-      {levels.map(({ tower, level, x, y, z }) => (
-        <group
-          key={tower + level}
-          name={tower + "-" + level}
-          position={[x, y, z]}
-          userData={{ tower, level }}
-        />
-      ))}
+      {levels.map((level) => {
+        const name = level.tower + "-" + level.level;
+        return (
+          <mesh
+            key={name}
+            name={name}
+            position={[level.x, level.y, level.z]}
+            userData={{ tower: level.tower, level: level.level }}
+            geometry={floorHitGeometry}
+            material={floorHitMaterial}
+            dispose={null}
+            onPointerOver={(event) => {
+              event.stopPropagation();
+              if (event.pointerType !== "touch") setHovered(level);
+            }}
+            onPointerOut={() => setHovered((previous) => previous === level ? null : previous)}
+            onClick={(event) => {
+              event.stopPropagation();
+              if (event.delta <= 5) onFloorSelect(level.tower, level.level);
+            }}
+          />
+        );
+      })}
+      {hovered && hovered !== selected && <FloorBand floor={hovered} selected={false} />}
+      {selected && <FloorBand floor={selected} selected />}
     </group>
   );
 }

@@ -29,7 +29,7 @@ const cameraActions = [
   ["reset", "Reset view", "Reset"],
 ];
 
-export default function ExteriorViewer() {
+export default function ExteriorViewer({ floor, onFloorSelect }) {
   const cameraControlsRef = useRef(null);
   const [status, setStatus] = useState("loading");
   const [attempt, setAttempt] = useState(0);
@@ -69,6 +69,8 @@ export default function ExteriorViewer() {
           <div className="exterior-canvas">
             <SceneBoundary key={attempt} onUnavailable={showFallback}>
               <ExteriorScene
+                floor={floor}
+                onFloorSelect={onFloorSelect}
                 cameraControlsRef={cameraControlsRef}
                 onReady={showScene}
                 onUnavailable={showFallback}

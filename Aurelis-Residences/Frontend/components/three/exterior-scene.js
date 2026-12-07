@@ -97,7 +97,7 @@ function CameraRig({ cameraControlsRef }) {
   );
 }
 
-export default function ExteriorScene({ cameraControlsRef, onReady, onUnavailable }) {
+export default function ExteriorScene({ floor, onFloorSelect, cameraControlsRef, onReady, onUnavailable }) {
   return (
     <Canvas
       aria-hidden="true"
@@ -127,7 +127,7 @@ export default function ExteriorScene({ cameraControlsRef, onReady, onUnavailabl
         shadow-autoUpdate={false}
         shadow-needsUpdate
       />
-      <TwinTowers />
+      <TwinTowers floor={floor} onFloorSelect={onFloorSelect} />
       <CameraRig cameraControlsRef={cameraControlsRef} />
       <CanvasLifecycle onReady={onReady} onUnavailable={onUnavailable} />
     </Canvas>

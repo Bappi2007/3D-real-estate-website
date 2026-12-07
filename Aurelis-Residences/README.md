@@ -1,6 +1,6 @@
 # Aurelis Residences
 
-A fictional luxury twin-tower development with an interactive 3D exterior and a viewing-request API. The homepage links to About and a contact preview. Floor exploration and the browser enquiry form are scheduled in [TASKS.md](TASKS.md). All property information is illustrative.
+A fictional luxury twin-tower development with an interactive 3D exterior, navigable floor maps, and a viewing-request API. Both towers have 15 levels and four apartments per floor. Detailed apartment plans, tours, and the browser enquiry form are scheduled in [TASKS.md](TASKS.md). All property information is illustrative.
 
 ## Local setup
 
@@ -73,6 +73,12 @@ Run `npm run lint` and `npm run build` from `Frontend/` and `bun test` from `Bac
 - `npm.cmd run lint` and `npm.cmd run build` passed on Windows with Node.js 24.15.0. The build prerendered `/` and `/contact`.
 - Chrome 158 with software WebGL rendered both towers at 1440×900, 1024×768, 390×844, and 360×800. Browser checks passed for mouse drag and wheel zoom, keyboard camera controls, reset, About and contact navigation, and no horizontal overflow.
 - Emulated touch passed normal scrolling, drag, pinch, and leaving exploration mode. Reduced motion, disabled JavaScript, disabled WebGL, and forced WebGL context loss with retry were checked. Physical mobile GPUs and frame rates remain unmeasured.
+
+### Phase 3 verification (2026-12-08)
+
+- `npm.cmd run lint` and `npm.cmd run build` passed. An inventory check verified 30 floors, 120 unique and deterministic unit IDs, and rejection of invalid towers, levels, and apartment IDs.
+- Chrome 158 verified the exact gold floor highlight, direct floor picking, drag threshold, linked floor route, refresh, and browser back and forward. All four apartment types showed the expected facts and availability through hover and keyboard focus.
+- Emulated mobile checks covered direct taps in the 3D scene and on the floor map. Floor and unit selection also worked with WebGL or JavaScript disabled. Invalid floor and apartment URLs returned a 404 with a link back to the towers.
 
 ## Deployment
 

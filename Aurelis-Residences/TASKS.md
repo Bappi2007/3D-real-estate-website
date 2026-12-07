@@ -14,8 +14,8 @@ All tasks initially unchecked. Time allocations are proposed, not actual progres
 - [x] Verify orbit on mouse and emulated touch, keyboard controls, and WebGL fallback. See [Phase 2 verification](README.md#phase-2-verification-2026-12-08).
 
 ## Phase 3 — Floor and units (3h)
-- [ ] Deterministic inventory, tower/level selection, highlight, route (R2).
-- [ ] Top-down floor map and unit cards, hover/tap/keyboard (R3).
+- [x] Deterministic inventory, tower/level selection, highlight, route (R2).
+- [x] Top-down floor map and unit cards, hover/tap/keyboard (R3). See [Phase 3 verification](README.md#phase-3-verification-2026-12-08).
 
 ## Phase 4 — Plans (2h)
 - [ ] Labeled detailed SVG plans, facts, booking CTA (R4).
